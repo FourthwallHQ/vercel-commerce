@@ -24,7 +24,7 @@ There are a few prerequisites to get started with Fourthwall's Storefront API.
 NEXT_PUBLIC_FW_STOREFRONT_TOKEN="<your storefront token>" # Example: ptkn_...
 
 NEXT_PUBLIC_FW_CHECKOUT="<your store url>" # Example: vercel-shop.fourthwall.com. Used for checkout
-NEXT_PUBLIC_VERCEL_URL="<the url of your vercel site>" # Example: fw-commerce.vercel.app. This is used for sitemap.xml + robots.txt.
+NEXT_PUBLIC_VERCEL_URL="<the domain of your vercel site, without https://>" # Example: shop.example.com. This is used for sitemap.xml + robots.txt.
 
 # Optional
 NEXT_PUBLIC_FW_COLLECTION="<the handle of your collection>" # If you want to display a specific collection. See Resources for more details on how to get the collection handle.
