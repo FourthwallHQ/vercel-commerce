@@ -23,7 +23,6 @@ There are a few prerequisites to get started with Fourthwall's Storefront API.
 ```bash
 NEXT_PUBLIC_FW_STOREFRONT_TOKEN="<your storefront token>" # Example: ptkn_...
 
-NEXT_PUBLIC_FW_CHECKOUT="<your store url>" # Example: vercel-shop.fourthwall.com. Used for checkout
 NEXT_PUBLIC_VERCEL_URL="<the domain of your vercel site, without https://>" # Example: shop.example.com. This is used for sitemap.xml + robots.txt.
 
 # Optional
@@ -60,7 +59,6 @@ vercel # From your repo directory. Links to your project
 vercel # Initializes the project
 vercel env add NEXT_PUBLIC_FW_COLLECTION
 vercel env add NEXT_PUBLIC_FW_STOREFRONT_TOKEN
-vercel env add NEXT_PUBLIC_FW_CHECKOUT
 vercel env add NEXT_PUBLIC_VERCEL_URL
 
 vercel --prod # Deploys to production
@@ -132,7 +130,7 @@ The webhook endpoint uses HMAC-SHA256 signature verification. Fourthwall signs e
 This template supports multiple analytics platforms via GTM. Analytics configuration is **automatically fetched** from your Fourthwall store at:
 
 ```
-<NEXT_PUBLIC_FW_CHECKOUT>/platform/analytics.json
+https://<your shop's domain>/platform/analytics.json
 ```
 
 This means tracking IDs configured in your Fourthwall dashboard are automatically used—no need to duplicate them in environment variables.
