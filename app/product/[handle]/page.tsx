@@ -1,3 +1,4 @@
+import { currencyOrNotFound } from 'lib/currency';
 import { redirect } from 'next/navigation';
 
 export default async function ProductRedirect({
@@ -9,7 +10,7 @@ export default async function ProductRedirect({
 }) {
   const { handle } = await params;
   const { currency, ...rest } = await searchParams;
-  const targetCurrency = currency || 'USD';
+  const targetCurrency = currencyOrNotFound(currency || 'USD');
 
   const remainingParams = new URLSearchParams();
   for (const [key, value] of Object.entries(rest)) {
