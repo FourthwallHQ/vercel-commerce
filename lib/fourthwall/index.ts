@@ -5,6 +5,10 @@ import { FourthwallCart, FourthwallCollection, FourthwallOgImageResponse, Fourth
 const API_URL = (process.env.NEXT_PUBLIC_FW_API_URL || 'https://storefront-api.fourthwall.com/v1').trim();
 const STOREFRONT_TOKEN = (process.env.NEXT_PUBLIC_FW_STOREFRONT_TOKEN || '').trim();
 
+const PRODUCTS_PER_PAGE = 50;
+// Ends the loop even if the API never reports a last page. 100 pages is 5,000 items.
+const MAX_PRODUCT_PAGES = 100;
+
 /**
  * Helpers
  */
@@ -117,21 +121,34 @@ export async function getCollectionProducts({
   currency: string;
   limit?: number;
 }): Promise<Product[]> {
-  try {
-    const res = await fourthwallGet<{results: FourthwallProduct[]}>(
-      `${API_URL}/collections/${collection}/products`,
-      { currency, limit },
-      { next: { revalidate: 3600, tags: [`collection-${collection}`] } }
-    );
+  const products: Product[] = [];
+  let page = 0;
 
-    if (!res.body.results) {
-      console.warn(`No collection found for \`${collection}\``);
-      return [];
+  try {
+    for (; page < MAX_PRODUCT_PAGES; page++) {
+      const res = await fourthwallGet<{ results: FourthwallProduct[]; paging?: { hasNextPage: boolean } }>(
+        `${API_URL}/collections/${collection}/products`,
+        { currency, page, size: PRODUCTS_PER_PAGE },
+        { next: { revalidate: 3600, tags: [`collection-${collection}`] } }
+      );
+
+      // Reshape before counting: bundles are skipped, so they mustn't use up the limit.
+      products.push(...reshapeProducts(res.body.results));
+
+      const isLastPage = !res.body.paging?.hasNextPage || res.body.results.length === 0;
+      const hasEnough = limit !== undefined && products.length >= limit;
+      if (isLastPage || hasEnough) {
+        break;
+      }
     }
 
-    return reshapeProducts(res.body.results);
+    return products.slice(0, limit);
   } catch (e) {
     console.error(`Error fetching collection products for \`${collection}\`:`, e);
+    // If a later page fails, throw. An empty list would replace the cached page.
+    if (page > 0) {
+      throw e;
+    }
     return [];
   }
 }

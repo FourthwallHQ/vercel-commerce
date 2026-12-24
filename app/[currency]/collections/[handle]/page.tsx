@@ -50,7 +50,7 @@ export default async function CategoryPage({
 }) {
   const { currency, handle } = await params;
   const [products, shop, collections] = await Promise.all([
-    getCollectionProducts({ collection: handle, currency, limit: 5 }),
+    getCollectionProducts({ collection: handle, currency }),
     getShop(),
     getCollections()
   ]);
