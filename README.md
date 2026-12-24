@@ -27,7 +27,7 @@ NEXT_PUBLIC_VERCEL_URL="<the domain of your vercel site, without https://>" # Ex
 
 # Optional
 NEXT_PUBLIC_FW_COLLECTION="<the handle of your collection>" # If you want to display a specific collection. See Resources for more details on how to get the collection handle.
-FOURTHWALL_WEBHOOK_SECRET="<a secure random string>" # Required for Fourthwall webhook cache invalidation. See ISR section below.
+FOURTHWALL_WEBHOOK_SECRET="<your shop's webhook secret key>" # Required for Fourthwall webhook cache invalidation. See ISR section below.
 ```
 
 ## Develop locally
@@ -90,7 +90,7 @@ For automatic cache invalidation when products or collections change in Fourthwa
 
 **Setup:**
 
-1. Set the `FOURTHWALL_WEBHOOK_SECRET` environment variable to a secure random string
+1. Copy the webhook secret key from your [developer settings](https://my-shop.fourthwall.com/admin/dashboard/settings/for-developers) and set it as the `FOURTHWALL_WEBHOOK_SECRET` environment variable. Fourthwall signs webhooks with this key, so a value you make up won't work
 2. In your Fourthwall dashboard, configure a webhook subscription pointing to:
    ```
    https://your-site.com/api/webhooks/fourthwall
