@@ -3,13 +3,15 @@ import { Carousel } from 'components/carousel';
 import { ThreeItemGrid } from 'components/grid/three-items';
 import Footer from 'components/layout/footer';
 import { Wrapper } from 'components/wrapper';
+import { currencyOrNotFound } from 'lib/currency';
 import { getShop, getShopOgImage } from 'lib/fourthwall';
 
 export function generateStaticParams() {
   return [{ currency: 'USD' }, { currency: 'EUR' }, { currency: 'GBP' }, { currency: 'CAD' }];
 }
 
-export async function generateMetadata(): Promise<Metadata> {
+export async function generateMetadata({ params }: { params: Promise<{ currency: string }> }): Promise<Metadata> {
+  currencyOrNotFound((await params).currency);
   const [ogImageUrl, shop] = await Promise.all([
     getShopOgImage(),
     getShop()
@@ -30,7 +32,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function HomePage({ params }: { params: Promise<{ currency: string }> }) {
-  const currency = (await params).currency;
+  const currency = currencyOrNotFound((await params).currency);
   const shop = await getShop();
 
   return (
