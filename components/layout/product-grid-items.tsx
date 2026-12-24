@@ -11,7 +11,7 @@ export default function ProductGridItems({ products, currency }: { products: Pro
           <Link
             className="relative inline-block h-full w-full"
             href={`/${currency}/product/${product.handle}`}
-            prefetch={true}
+            prefetch={false}
           >
             <GridTileImage
               alt={product.title}
