@@ -18,7 +18,7 @@ export type FourthwallProduct = {
   description: string;
 
   images: FourthwallProductImage[];
-  variants: FourthwallProductVariant[];
+  variants?: FourthwallProductVariant[]; // Bundles don't have `variants`
 
   updatedAt: string;
 };
