@@ -146,11 +146,12 @@ export async function getCollectionProducts({
     return products.slice(0, limit);
   } catch (e) {
     console.error(`Error fetching collection products for \`${collection}\`:`, e);
-    // If a later page fails, throw. An empty list would replace the cached page.
-    if (page > 0) {
-      throw e;
+    // The collection doesn't exist.
+    if (page === 0 && e instanceof FourthwallError && e.status === 404) {
+      return [];
     }
-    return [];
+    // Throw on anything else. An empty list would replace the cached page.
+    throw e;
   }
 }
 
