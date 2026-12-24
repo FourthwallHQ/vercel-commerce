@@ -8,6 +8,7 @@ import { ProductDescription } from 'components/product/product-description';
 import { ProductViewTracker } from 'components/product/product-view-tracker';
 import { Wrapper } from 'components/wrapper';
 import { HIDDEN_PRODUCT_TAG } from 'lib/constants';
+import { currencyOrNotFound } from 'lib/currency';
 import { getProduct, getShop, getShopOgImage } from 'lib/fourthwall';
 import { Suspense } from 'react';
 
@@ -22,7 +23,8 @@ export async function generateMetadata({
 }: {
   params: Promise<{ currency: string; handle: string }>;
 }): Promise<Metadata> {
-  const { currency, handle } = await params;
+  const { currency: segment, handle } = await params;
+  const currency = currencyOrNotFound(segment);
   const [product, shopOgImage, shop] = await Promise.all([
     getProduct({ handle, currency }),
     getShopOgImage(),
@@ -66,7 +68,8 @@ export async function generateMetadata({
 }
 
 export default async function ProductPage({ params }: { params: Promise<{ currency: string; handle: string }> }) {
-  const { currency, handle } = await params;
+  const { currency: segment, handle } = await params;
+  const currency = currencyOrNotFound(segment);
 
   const [product, shop] = await Promise.all([
     getProduct({ handle, currency }),

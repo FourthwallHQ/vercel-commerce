@@ -4,6 +4,7 @@ import Collections from "components/layout/collections";
 import Footer from "components/layout/footer";
 import ProductGridItems from "components/layout/product-grid-items";
 import { Wrapper } from "components/wrapper";
+import { currencyOrNotFound } from "lib/currency";
 import { getCollectionProducts, getCollections, getShop, getShopOgImage } from "lib/fourthwall";
 
 export const revalidate = 3600;
@@ -17,7 +18,8 @@ export async function generateMetadata({
 }: {
   params: Promise<{ currency: string; handle: string }>;
 }): Promise<Metadata> {
-  const { currency, handle } = await params;
+  const { currency: segment, handle } = await params;
+  const currency = currencyOrNotFound(segment);
   const [products, shopOgImage, shop] = await Promise.all([
     getCollectionProducts({ collection: handle, currency, limit: 1 }),
     getShopOgImage(),
@@ -48,7 +50,8 @@ export default async function CategoryPage({
 }: {
   params: Promise<{ currency: string; handle: string }>;
 }) {
-  const { currency, handle } = await params;
+  const { currency: segment, handle } = await params;
+  const currency = currencyOrNotFound(segment);
   const [products, shop, collections] = await Promise.all([
     getCollectionProducts({ collection: handle, currency }),
     getShop(),
