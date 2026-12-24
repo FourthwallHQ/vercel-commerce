@@ -227,9 +227,13 @@ export async function addToCart(
   return reshapeCart(res.body);
 }
 
-export async function removeFromCart(cartId: string, lineIds: string[]): Promise<Cart> {
-  const items = lineIds.map((id) => ({
-    variantId: id
+export async function removeFromCart(
+  cartId: string,
+  lines: { id: string; quantity: number }[]
+): Promise<Cart> {
+  const items = lines.map((line) => ({
+    variantId: line.id,
+    quantity: line.quantity
   }));
 
   const res = await fourthwallPost<FourthwallCart>(`${API_URL}/carts/${cartId}/remove`, {
