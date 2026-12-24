@@ -4,8 +4,6 @@
 
 Launch your Fourthwall storefront as a high-perfomance, server-rendered Next.js App Router ecommerce application.
 
-⚡️ [Live Demo](https://fw-commerce.vercel.app)
-
 📚 [API docs](https://docs.fourthwall.com/storefront)
 
 ## Getting started
@@ -23,12 +21,11 @@ There are a few prerequisites to get started with Fourthwall's Storefront API.
 ```bash
 NEXT_PUBLIC_FW_STOREFRONT_TOKEN="<your storefront token>" # Example: ptkn_...
 
-NEXT_PUBLIC_FW_CHECKOUT="<your store url>" # Example: vercel-shop.fourthwall.com. Used for checkout
-NEXT_PUBLIC_VERCEL_URL="<the url of your vercel site>" # Example: fw-commerce.vercel.app. This is used for sitemap.xml + robots.txt.
+NEXT_PUBLIC_VERCEL_URL="<the domain of your vercel site, without https://>" # Example: shop.example.com. This is used for sitemap.xml + robots.txt.
 
 # Optional
 NEXT_PUBLIC_FW_COLLECTION="<the handle of your collection>" # If you want to display a specific collection. See Resources for more details on how to get the collection handle.
-FOURTHWALL_WEBHOOK_SECRET="<a secure random string>" # Required for Fourthwall webhook cache invalidation. See ISR section below.
+FOURTHWALL_WEBHOOK_SECRET="<your shop's webhook secret key>" # Required for Fourthwall webhook cache invalidation. See ISR section below.
 ```
 
 ## Develop locally
@@ -60,7 +57,6 @@ vercel # From your repo directory. Links to your project
 vercel # Initializes the project
 vercel env add NEXT_PUBLIC_FW_COLLECTION
 vercel env add NEXT_PUBLIC_FW_STOREFRONT_TOKEN
-vercel env add NEXT_PUBLIC_FW_CHECKOUT
 vercel env add NEXT_PUBLIC_VERCEL_URL
 
 vercel --prod # Deploys to production
@@ -92,7 +88,7 @@ For automatic cache invalidation when products or collections change in Fourthwa
 
 **Setup:**
 
-1. Set the `FOURTHWALL_WEBHOOK_SECRET` environment variable to a secure random string
+1. Copy the webhook secret key from your [developer settings](https://my-shop.fourthwall.com/admin/dashboard/settings/for-developers) and set it as the `FOURTHWALL_WEBHOOK_SECRET` environment variable. Fourthwall signs webhooks with this key, so a value you make up won't work
 2. In your Fourthwall dashboard, configure a webhook subscription pointing to:
    ```
    https://your-site.com/api/webhooks/fourthwall
@@ -132,7 +128,7 @@ The webhook endpoint uses HMAC-SHA256 signature verification. Fourthwall signs e
 This template supports multiple analytics platforms via GTM. Analytics configuration is **automatically fetched** from your Fourthwall store at:
 
 ```
-<NEXT_PUBLIC_FW_CHECKOUT>/platform/analytics.json
+https://<your shop's domain>/platform/analytics.json
 ```
 
 This means tracking IDs configured in your Fourthwall dashboard are automatically used—no need to duplicate them in environment variables.

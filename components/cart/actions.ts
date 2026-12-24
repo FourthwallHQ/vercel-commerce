@@ -46,7 +46,7 @@ export async function removeItem(prevState: any, merchandiseId: string) {
     const lineItem = cart.lines.find((line) => line.merchandise.id === merchandiseId);
 
     if (lineItem && lineItem.id) {
-      await removeFromCart(cartId, [lineItem.id]);
+      await removeFromCart(cartId, [{ id: lineItem.id, quantity: lineItem.quantity }]);
       revalidateTag(TAGS.cart, {});
     } else {
       return 'Item not found in cart';
@@ -77,7 +77,7 @@ export async function updateItemQuantity(
 
     if (lineItem && lineItem.id) {
       if (quantity === 0) {
-        await removeFromCart(cartId, [lineItem.id]);
+        await removeFromCart(cartId, [{ id: lineItem.id, quantity: lineItem.quantity }]);
       } else {
         await updateCart(cartId, [
           {

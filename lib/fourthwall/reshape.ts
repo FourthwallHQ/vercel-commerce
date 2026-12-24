@@ -40,7 +40,9 @@ export const reshapeProducts = (products: FourthwallProduct[]) => {
 };
 
 export const reshapeProduct = (product: FourthwallProduct): Product | undefined => {
-  if (!product) {
+  // Bundles (`type: "BUNDLE"`) have `offers` instead of `variants`. This template can't
+  // show them yet, so skip them instead of failing the whole collection.
+  if (!product?.variants) {
     return undefined;
   }
 

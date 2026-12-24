@@ -7,6 +7,7 @@ export async function Carousel({currency}: {currency: string}) {
   const products = await getCollectionProducts({
     collection: process.env.NEXT_PUBLIC_FW_COLLECTION || 'all',
     currency,
+    limit: 10,
   });
 
   if (!products?.length) return null;
