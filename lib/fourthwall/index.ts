@@ -5,9 +5,10 @@ import { FourthwallCart, FourthwallCollection, FourthwallOgImageResponse, Fourth
 const API_URL = (process.env.NEXT_PUBLIC_FW_API_URL || 'https://storefront-api.fourthwall.com/v1').trim();
 const STOREFRONT_TOKEN = (process.env.NEXT_PUBLIC_FW_STOREFRONT_TOKEN || '').trim();
 
-const PRODUCTS_PER_PAGE = 50;
-// Ends the loop even if the API never reports a last page. 100 pages is 5,000 items.
-const MAX_PRODUCT_PAGES = 100;
+// Next.js doesn't cache a response over 2 MB, and products with many variants add up quickly.
+const PRODUCTS_PER_PAGE = 25;
+// Ends the loop even if the API never reports a last page. 200 pages is 5,000 items.
+const MAX_PRODUCT_PAGES = 200;
 
 /**
  * Helpers
